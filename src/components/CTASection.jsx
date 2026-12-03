@@ -1,13 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { PhoneCall, MessageCircle, ArrowRight } from 'lucide-react';
+import { Mail, ArrowRight } from 'lucide-react';
 import { companyData } from '../data/companyData';
 
 export default function CTASection() {
-  const whatsappUrl = `https://wa.me/91${companyData.whatsapp.phone}?text=${encodeURIComponent(
-    companyData.whatsapp.defaultMessage
-  )}`;
-
   return (
     <section className="py-5 bg-dark-poorna position-relative overflow-hidden">
       <div className="container py-4 position-relative z-1">
@@ -29,21 +25,11 @@ export default function CTASection() {
                 <ArrowRight size={16} />
               </Link>
               <a
-                href={`tel:${companyData.phones[0].raw}`}
+                href={`mailto:${companyData.email}`}
                 className="btn btn-poorna-outline-light w-100 w-sm-auto"
               >
-                <PhoneCall size={16} />
-                <span>Call Now</span>
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-success text-white w-100 w-sm-auto d-inline-flex align-items-center justify-content-center gap-2 fw-semibold"
-                style={{ backgroundColor: '#25d366', borderColor: '#25d366' }}
-              >
-                <MessageCircle size={16} />
-                <span>WhatsApp</span>
+                <Mail size={16} />
+                <span>Email Us</span>
               </a>
             </div>
           </div>

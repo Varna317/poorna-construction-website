@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { 
   MapPin, 
-  Phone, 
   Mail, 
   ExternalLink, 
   ShieldCheck, 
@@ -118,19 +117,6 @@ export default function Footer() {
                     <ExternalLink size={12} />
                   </a>
                 </div>
-              </div>
-            </div>
-
-            <div className="footer-contact-item">
-              <Phone size={18} />
-              <div>
-                {companyData.phones.map((p) => (
-                  <div key={p.raw}>
-                    <a href={`tel:${p.raw}`} className="text-light text-decoration-none">
-                      {p.display}
-                    </a>
-                  </div>
-                ))}
               </div>
             </div>
 

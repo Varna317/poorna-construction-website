@@ -125,7 +125,7 @@ a:hover {
 /* ========================================================
    LIGHT SECTIONS & CARDS (STRICT HIGH-CONTRAST DARK TEXT)
    ======================================================== */
-.bg-white,
+.bg-white:not([class*="bg-opacity-"]),
 .bg-light-poorna,
 .bg-alt-poorna,
 .bg-light,
@@ -180,34 +180,96 @@ a:hover {
 
 /* ========================================================
    SAFEGUARD: Prevent Bootstrap .text-white / .text-light
-   from making text invisible inside light/white containers.
-   Only applies where background is light — dark containers
-   are explicitly excluded below (they keep white text).
+   from making text invisible inside SOLID light/white containers.
    ======================================================== */
-.bg-white .text-white:not(.btn):not(.badge):not(.eyebrow-badge),
-.bg-light-poorna .text-white:not(.btn):not(.badge):not(.eyebrow-badge),
-.bg-alt-poorna .text-white:not(.btn):not(.badge):not(.eyebrow-badge),
-.poorna-card .text-white:not(.btn):not(.badge),
-.service-box .text-white:not(.btn):not(.badge),
-.advantage-card .text-white:not(.btn):not(.badge),
-.process-step-card .text-white:not(.btn):not(.badge) {
+.bg-white:not([class*="bg-opacity-"]) > .text-white:not(.btn):not(.badge):not(.eyebrow-badge),
+.bg-light-poorna:not([class*="bg-opacity-"]) > .text-white:not(.btn):not(.badge):not(.eyebrow-badge),
+.bg-alt-poorna:not([class*="bg-opacity-"]) > .text-white:not(.btn):not(.badge):not(.eyebrow-badge) {
   color: var(--text-dark-primary) !important;
 }
 
-.bg-white .text-light:not(.btn):not(.badge),
-.bg-light-poorna .text-light:not(.btn):not(.badge),
-.bg-alt-poorna .text-light:not(.btn):not(.badge),
-.poorna-card .text-light:not(.btn):not(.badge),
-.service-box .text-light:not(.btn):not(.badge),
-.advantage-card .text-light:not(.btn):not(.badge),
-.process-step-card .text-light:not(.btn):not(.badge) {
+.bg-white:not([class*="bg-opacity-"]) > .text-light:not(.btn):not(.badge),
+.bg-light-poorna:not([class*="bg-opacity-"]) > .text-light:not(.btn):not(.badge),
+.bg-alt-poorna:not([class*="bg-opacity-"]) > .text-light:not(.btn):not(.badge) {
   color: var(--text-dark-body) !important;
 }
 
+/* Home Hero Section Specific Visibility Fixes */
+.hero-section .text-white,
+.hero-section span.text-white,
+.hero-anim-1 span.text-white,
+.hero-engineering-card .text-white,
+.hero-engineering-card span.text-light,
+.hero-engineering-card .border-top span {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* ========================================================
+   ACCENT COLOR PRESERVATION
+   Guarantee that red badges, icons, labels, and text retain their red branding on ALL backgrounds
+   ======================================================== */
+.text-danger,
+.text-red,
+.highlight-red,
+.who-we-are-panel .text-danger,
+.bg-dark-poorna .text-danger,
+.hero-section .text-danger,
+.hero-engineering-card .text-danger,
+.poorna-card-dark .text-danger,
+.poorna-footer .text-danger {
+  color: var(--color-red) !important;
+}
+
+.eyebrow-badge.eyebrow-red,
+.who-we-are-panel .eyebrow-badge.eyebrow-red,
+.bg-dark-poorna .eyebrow-badge.eyebrow-red {
+  color: var(--color-red) !important;
+  background-color: var(--color-red-subtle) !important;
+  border-color: rgba(201, 37, 44, 0.15) !important;
+}
+
+.eyebrow-badge.eyebrow-light,
+.hero-section .eyebrow-badge.eyebrow-light,
+.bg-dark-poorna .eyebrow-badge.eyebrow-light {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.badge.bg-danger,
+.bg-danger {
+  background-color: var(--color-red) !important;
+  color: #ffffff !important;
+}
+
+.badge.bg-primary {
+  background-color: var(--color-primary) !important;
+  color: #ffffff !important;
+}
+
+/* Translucent overlays in Dark Hero/Navy sections (e.g. bg-white bg-opacity-10) MUST retain crisp white/off-white text */
+.hero-section [class*="bg-opacity-"]:not(.badge),
+.bg-dark-poorna [class*="bg-opacity-"]:not(.badge),
+.poorna-card-dark [class*="bg-opacity-"]:not(.badge),
+.who-we-are-panel [class*="bg-opacity-"]:not(.badge),
+.hero-engineering-card [class*="bg-opacity-"]:not(.badge) {
+  color: var(--text-light-body);
+}
+
+.hero-section [class*="bg-opacity-"] .text-light,
+.bg-dark-poorna [class*="bg-opacity-"] .text-light,
+.poorna-card-dark [class*="bg-opacity-"] .text-light,
+.who-we-are-panel [class*="bg-opacity-"] .text-light,
+.hero-engineering-card [class*="bg-opacity-"] .text-light {
+  color: #f8fafc !important;
+  opacity: 1 !important;
+}
 
 
 /* ========================================================
-   DARK SECTIONS (STRICT HIGH-CONTRAST LIGHT TEXT)
+   DARK SECTIONS & DARK PANELS (STRICT HIGH-CONTRAST LIGHT TEXT)
+   Target dark panels even when nested inside light sections.
    ======================================================== */
 .bg-dark-poorna,
 .hero-section,
@@ -227,23 +289,27 @@ a:hover {
 .poorna-footer h1, .poorna-footer h2, .poorna-footer h3, .poorna-footer h4, .poorna-footer h5, .poorna-footer h6,
 .poorna-card-dark h1, .poorna-card-dark h2, .poorna-card-dark h3, .poorna-card-dark h4, .poorna-card-dark h5, .poorna-card-dark h6,
 .who-we-are-panel h1, .who-we-are-panel h2, .who-we-are-panel h3, .who-we-are-panel h4, .who-we-are-panel h5, .who-we-are-panel h6,
-.hero-engineering-card h1, .hero-engineering-card h2, .hero-engineering-card h3, .hero-engineering-card h4, .hero-engineering-card h5, .hero-engineering-card h6 {
+.hero-engineering-card h1, .hero-engineering-card h2, .hero-engineering-card h3, .hero-engineering-card h4, .hero-engineering-card h5, .hero-engineering-card h6,
+.who-we-are-panel strong:not(.text-danger),
+.bg-dark-poorna strong:not(.text-danger),
+.hero-engineering-card strong:not(.text-danger),
+.poorna-card-dark strong:not(.text-danger) {
   color: var(--text-light-primary) !important;
 }
 
-.bg-dark-poorna p,
-.hero-section p,
-.poorna-card-dark p,
-.who-we-are-panel p,
-.hero-engineering-card p {
-  color: var(--text-light-body);
+.bg-dark-poorna p:not(.text-danger),
+.hero-section p:not(.text-danger),
+.poorna-card-dark p:not(.text-danger),
+.who-we-are-panel p:not(.text-danger),
+.hero-engineering-card p:not(.text-danger) {
+  color: var(--text-light-body) !important;
 }
 
 .poorna-footer p {
   color: var(--text-light-muted);
 }
 
-/* Strict High-Contrast Safeguards for Dark Containers */
+/* Specific Dark Container Body & Description Rules (Avoid overriding accent classes) */
 .bg-dark-poorna .text-muted,
 .hero-section .text-muted,
 .poorna-footer .text-muted,
@@ -255,10 +321,7 @@ a:hover {
 .poorna-footer .text-secondary,
 .poorna-card-dark .text-secondary,
 .who-we-are-panel .text-secondary,
-.hero-engineering-card .text-secondary {
-  color: var(--text-light-body) !important;
-}
-
+.hero-engineering-card .text-secondary,
 .bg-dark-poorna .text-light,
 .hero-section .text-light,
 .poorna-footer .text-light,
@@ -266,6 +329,17 @@ a:hover {
 .who-we-are-panel .text-light,
 .hero-engineering-card .text-light {
   color: var(--text-light-body) !important;
+  opacity: 1 !important;
+}
+
+.who-feature-box span:not(.text-danger),
+.who-feature-box p:not(.text-danger) {
+  color: #f1f5f9 !important;
+  opacity: 1 !important;
+}
+
+.who-feature-box strong:not(.text-danger) {
+  color: #ffffff !important;
   opacity: 1 !important;
 }
 
