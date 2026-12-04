@@ -2,7 +2,6 @@ import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import FloatingWhatsApp from './components/FloatingWhatsApp';
 import MobileActionBar from './components/MobileActionBar';
 import ScrollToTop from './components/ScrollToTop';
 import { useScrollReveal } from './hooks/useScrollReveal';
@@ -39,7 +38,6 @@ export default function App() {
       </main>
 
       <Footer />
-      <FloatingWhatsApp />
       <MobileActionBar />
     </div>
   );

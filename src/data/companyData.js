@@ -1,19 +1,11 @@
 export const companyData = {
   name: "POORNA ASSOCIATES",
   designation: "ENGINEERS & ARCHITECTS",
-  brand: "POORNA ENERGY CONSTRUCTION",
+  brand: "POORNA CONSTRUCTION SOLAR",
   primaryTagline: "We Construct Dreams",
   secondaryTagline: "Building Today. Powering Tomorrow.",
   logoUrl: "/assets/logo/poorna-logo.jpg",
   
-  phones: [
-    { display: "+91 95141 60808", raw: "9514160808", isPrimary: true },
-    { display: "+91 73737 22233", raw: "7373722233", isPrimary: false }
-  ],
-  whatsapp: {
-    phone: "9952465692",
-    defaultMessage: "Hello Poorna Associates, I would like to enquire about your construction and solar services."
-  },
   email: "poorna.associatez@gmail.com",
   gst: "33AWAPN1930E1Z3",
   address: {
@@ -35,7 +27,7 @@ export const companyData = {
   },
 
   positioning: {
-    intro: "POORNA ENERGY CONSTRUCTION is a dynamic and innovative enterprise operating at the intersection of civil infrastructure and renewable energy.",
+    intro: "POORNA CONSTRUCTION SOLAR is a dynamic and innovative enterprise operating at the intersection of civil infrastructure and renewable energy.",
     narrative: "With a deep understanding of the construction landscape and a sharp focus on the future of energy, the company offers a dual-pronged approach to development. We are not just builders; we are energy consultants and sustainability experts. Whether it is a residential complex, a commercial high-rise, or an industrial facility, the goal is to ensure that the structure is not only physically sound but also energy-independent.",
     solarReadyTag: "Engineering a Greener Future, Today."
   },

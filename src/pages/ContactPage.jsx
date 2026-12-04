@@ -1,11 +1,8 @@
 import React from 'react';
 import { 
-  Phone, 
   Mail, 
   MapPin, 
   ExternalLink, 
-  MessageCircle, 
-  PhoneCall, 
   ShieldCheck, 
   Compass
 } from 'lucide-react';
@@ -15,15 +12,11 @@ import ContactForm from '../components/ContactForm';
 import { companyData } from '../data/companyData';
 
 export default function ContactPage() {
-  const whatsappUrl = `https://wa.me/91${companyData.whatsapp.phone}?text=${encodeURIComponent(
-    companyData.whatsapp.defaultMessage
-  )}`;
-
   return (
     <>
       <SEOHead
         title="Contact Us & Get a Quote"
-        description="Contact Poorna Associates & Poorna Construction Solar in Tiruchengode, Tamil Nadu. Call 9952465692 or 9952765692 for civil construction and solar enquiries."
+        description="Contact Poorna Associates & Poorna Construction Solar in Tiruchengode, Tamil Nadu for civil construction and solar enquiries."
       />
 
       {/* Page Header (Deep Navy) */}
@@ -60,30 +53,21 @@ export default function ContactPage() {
               {/* Quick Action Buttons */}
               <div className="d-grid gap-2 mb-4">
                 <a
-                  href={`tel:${companyData.phones[0].raw}`}
+                  href={`mailto:${companyData.email}`}
                   className="btn btn-poorna-primary d-flex align-items-center justify-content-center gap-2 py-3"
                 >
-                  <PhoneCall size={18} />
-                  <span>Call Primary: {companyData.phones[0].display}</span>
+                  <Mail size={18} />
+                  <span>Email: {companyData.email}</span>
                 </a>
 
                 <a
-                  href={`tel:${companyData.phones[1].raw}`}
-                  className="btn btn-poorna-outline d-flex align-items-center justify-content-center gap-2 py-2.5"
-                >
-                  <Phone size={16} />
-                  <span>Call Secondary: {companyData.phones[1].display}</span>
-                </a>
-
-                <a
-                  href={whatsappUrl}
+                  href={companyData.social.instagram.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-success d-flex align-items-center justify-content-center gap-2 py-2.5 fw-semibold"
-                  style={{ backgroundColor: '#25d366', borderColor: '#25d366' }}
+                  className="btn btn-poorna-outline d-flex align-items-center justify-content-center gap-2 py-2.5"
                 >
-                  <MessageCircle size={18} />
-                  <span>Chat on WhatsApp</span>
+                  <InstagramIcon size={16} />
+                  <span>Follow on Instagram: {companyData.social.instagram.handle}</span>
                 </a>
               </div>
 

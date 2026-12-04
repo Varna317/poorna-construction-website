@@ -336,17 +336,12 @@
    5. WHO WE ARE: REFINED HIGH-CONTRAST PANEL (Option A - Preferred)
    -------------------------------------------------------- */
 .who-we-are-panel {
-  background-color: #0c1e33;
+  background-color: #0c1e33 !important;
   border: 1px solid #1a385c;
   border-radius: var(--radius-md);
   padding: 2.25rem;
-  color: #ffffff;
+  color: #ffffff !important;
   transition: transform 0.3s ease;
-}
-
-.who-we-are-panel:hover {
-  transform: translateY(-3px);
-  border-color: #264e7c;
 }
 
 .who-we-are-panel .who-panel-text,
@@ -408,7 +403,7 @@
   flex-shrink: 0;
 }
 
-.who-feature-box strong,
+.who-feature-box .who-feature-title,
 .who-feature-box strong:not(.text-danger),
 .who-we-are-panel strong:not(.text-danger),
 .bg-white .who-we-are-panel strong:not(.text-danger),
@@ -418,12 +413,67 @@
   color: #ffffff !important;
   font-size: 0.9rem;
   font-weight: 600;
+  opacity: 1 !important;
 }
 
-.who-feature-box span {
-  color: #f1f5f9 !important;
+.who-feature-box span:not(.text-danger),
+.bg-white .who-feature-box span:not(.text-danger),
+#root .bg-white .who-feature-box span:not(.text-danger) {
+  color: #e2e8f0 !important;
   font-size: 0.825rem;
   line-height: 1.45;
+  opacity: 1 !important;
+}
+
+/* Solar-Ready Construction White Cards & Highlight Card Text Contrast */
+.bg-dark-poorna .solar-ready-card,
+.bg-dark-poorna .solar-ready-card:hover,
+.bg-dark-poorna .solar-ready-card:focus,
+.bg-dark-poorna .solar-ready-card:focus-within,
+.solar-ready-card,
+.solar-highlight-card {
+  background-color: #ffffff !important;
+  color: #0c1e33 !important;
+}
+
+.bg-dark-poorna .solar-ready-card .solar-card-title,
+.bg-dark-poorna .solar-ready-card h3,
+.bg-dark-poorna .solar-ready-card:hover h3,
+.bg-dark-poorna .solar-ready-card:focus-within h3,
+.solar-ready-card .solar-card-title,
+.solar-ready-card h3,
+.solar-ready-card h3:not(.text-danger) {
+  color: #0c1e33 !important;
+  font-weight: 700 !important;
+}
+
+.bg-dark-poorna .solar-ready-card .solar-card-desc,
+.bg-dark-poorna .solar-ready-card p,
+.bg-dark-poorna .solar-ready-card:hover p,
+.bg-dark-poorna .solar-ready-card:focus-within p,
+.solar-ready-card .solar-card-desc,
+.solar-ready-card p,
+.solar-ready-card p:not(.text-danger) {
+  color: #1e293b !important;
+  opacity: 1 !important;
+}
+
+.bg-dark-poorna .solar-highlight-card,
+.bg-dark-poorna .solar-highlight-card em,
+.solar-highlight-card,
+.solar-highlight-card em,
+.solar-highlight-card .solar-highlight-text {
+  color: #0c1e33 !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+}
+
+.solar-ready-card::selection,
+.solar-ready-card *::selection,
+.solar-highlight-card::selection,
+.solar-highlight-card *::selection {
+  background-color: #0c1e33 !important;
+  color: #ffffff !important;
 }
 
 /* --------------------------------------------------------
@@ -571,16 +621,16 @@
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
 }
 
-/* Lightbox Modal (Exact Reference Alignment: Below Navbar, Centered Content Group) */
+/* Lightbox Modal */
 .poorna-lightbox-backdrop {
   position: fixed;
-  top: 72px;
+  top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(6, 14, 24, 0.96);
-  backdrop-filter: blur(8px);
-  z-index: 1000;
+  background: rgba(4, 10, 18, 0.96);
+  backdrop-filter: blur(10px);
+  z-index: 9999;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -591,13 +641,13 @@
 
 .lightbox-content {
   position: relative;
-  max-width: 880px;
+  max-width: 960px;
   width: 100%;
-  max-height: calc(100vh - 110px);
+  max-height: calc(100vh - 40px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   margin: auto;
   flex-shrink: 1;
   min-height: 0;
@@ -610,31 +660,31 @@
   width: 100%;
   flex: 1 1 auto;
   min-height: 0;
-  max-height: calc(100vh - 230px);
+  max-height: calc(100vh - 240px);
   overflow: hidden;
 }
 
 .lightbox-img {
-  max-width: 85vw;
-  max-height: calc(100vh - 230px);
+  max-width: 100%;
+  max-height: calc(100vh - 240px);
   width: auto;
   height: auto;
   object-fit: contain;
   flex-shrink: 1;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
 }
 
 .lightbox-caption-box {
   flex-shrink: 0;
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
   text-align: center;
   color: #ffffff !important;
-  max-width: 680px;
+  max-width: 720px;
   width: 100%;
   background: rgba(12, 30, 51, 0.92);
-  padding: 0.65rem 1.25rem;
+  padding: 0.5rem 1rem;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
@@ -642,11 +692,60 @@
 
 .lightbox-caption-text {
   color: #ffffff !important;
-  font-size: 0.875rem;
-  line-height: 1.45;
+  font-size: 0.85rem;
+  line-height: 1.4;
   font-weight: 400;
   margin: 0;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Horizontal Thumbnail Navigation Photo Strip */
+.lightbox-thumb-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.5rem 0.25rem 0.25rem 0.25rem;
+  margin-top: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  flex-shrink: 0;
+}
+
+.lightbox-thumb-strip::-webkit-scrollbar {
+  height: 6px;
+}
+
+.lightbox-thumb-strip::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.lightbox-thumb-btn {
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  padding: 2px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.lightbox-thumb-btn:hover,
+.lightbox-thumb-btn.active {
+  opacity: 1;
+  border-color: var(--color-red);
+  transform: scale(1.05);
+}
+
+.lightbox-thumb-img {
+  width: 60px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
 }
 
 .lightbox-btn-close {
@@ -656,15 +755,15 @@
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.35);
   color: #ffffff !important;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all var(--transition-fast);
-  z-index: 1010;
+  z-index: 10010;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
@@ -682,15 +781,15 @@
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.35);
   color: #ffffff !important;
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all var(--transition-fast);
-  z-index: 1010;
+  z-index: 10010;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
@@ -706,37 +805,40 @@
 
 @media (max-width: 991px) {
   .poorna-lightbox-backdrop {
-    top: 60px;
     padding: 0.5rem;
   }
   .lightbox-content {
-    max-height: calc(100vh - 80px);
+    max-height: calc(100vh - 20px);
   }
   .lightbox-img-container {
-    max-height: calc(100vh - 200px);
+    max-height: calc(100vh - 220px);
   }
   .lightbox-img {
-    max-height: calc(100vh - 200px);
-    max-width: 92vw;
+    max-height: calc(100vh - 220px);
+    max-width: 96vw;
   }
   .lightbox-btn-close {
-    top: 0.6rem;
+    top: 0.75rem;
     right: 0.75rem;
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
   }
   .lightbox-nav-btn {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
   }
   .lightbox-nav-prev { left: 0.5rem; }
   .lightbox-nav-next { right: 0.5rem; }
   .lightbox-caption-box {
-    padding: 0.5rem 0.75rem;
-    max-width: 94vw;
+    padding: 0.4rem 0.6rem;
+    max-width: 96vw;
   }
   .lightbox-caption-text {
-    font-size: 0.8rem;
+    font-size: 0.775rem;
+  }
+  .lightbox-thumb-img {
+    width: 48px;
+    height: 34px;
   }
 }
 

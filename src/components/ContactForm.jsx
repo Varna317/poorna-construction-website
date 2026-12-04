@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Send, CheckCircle2, PhoneCall, MessageCircle, Mail, AlertCircle, RefreshCw } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
 import { companyData } from '../data/companyData';
 
 export default function ContactForm() {
@@ -17,6 +17,7 @@ export default function ContactForm() {
   });
 
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -64,51 +65,60 @@ export default function ContactForm() {
   };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
+    if (isSubmitting) return;
+    if (!validate()) return;
 
-  if (!validate()) return;
+    setSubmitError('');
 
-  setIsSubmitting(true);
-
-  try {
-    const formDataToSend = new FormData();
-
-    formDataToSend.append("access_key", "4ef044d8-666f-4e34-95bf-41051607d7c8");
-    formDataToSend.append("subject", "New Project Enquiry - Poorna Builders");
-    formDataToSend.append("from_name", formData.fullName);
-
-    formDataToSend.append("Full Name", formData.fullName);
-    formDataToSend.append("Phone", formData.phone);
-    formDataToSend.append("Email", formData.email || "Not provided");
-    formDataToSend.append("Service Required", formData.serviceRequired);
-    formDataToSend.append(
-      "Project Location",
-      formData.projectLocation || "Not provided"
-    );
-    formDataToSend.append("Project Details", formData.message);
-
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formDataToSend
-    });
-
-    const result = await response.json();
-
-    if (result.success) {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    } else {
-      throw new Error(result.message || "Form submission failed");
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey || !accessKey.trim()) {
+      setSubmitError('Direct email delivery is not configured yet.');
+      return;
     }
-  } catch (error) {
-    console.error("Form submission error:", error);
-    setIsSubmitting(false);
 
-    alert(
-      "Sorry, we could not send your enquiry. Please try again or contact us directly."
-    );
-  }
-};
+    setIsSubmitting(true);
+
+    try {
+      const payload = {
+        access_key: accessKey.trim(),
+        subject: `New Project Quote Request: ${formData.serviceRequired} - ${formData.fullName}`,
+        from_name: 'Poorna Associates Website',
+        name: formData.fullName.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email.trim() || 'Not provided',
+        service: formData.serviceRequired,
+        location: formData.projectLocation.trim() || 'Not provided',
+        message: formData.message.trim(),
+        ...(formData.email.trim() ? { replyto: formData.email.trim() } : {})
+      };
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setIsSubmitted(true);
+      } else {
+        setSubmitError(
+          result.message || 'Unable to send your enquiry right now. Please try again.'
+        );
+      }
+    } catch {
+      setSubmitError(
+        'Network error while sending your enquiry. Please check your connection and try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const handleReset = () => {
     setFormData({
@@ -120,12 +130,9 @@ export default function ContactForm() {
       message: ''
     });
     setErrors({});
+    setSubmitError('');
     setIsSubmitted(false);
   };
-
-  const whatsappInquiryUrl = `https://wa.me/91${companyData.whatsapp.phone}?text=${encodeURIComponent(
-    `Hello Poorna Associates,\n\nName: ${formData.fullName}\nPhone: ${formData.phone}\nService: ${formData.serviceRequired}\nLocation: ${formData.projectLocation || 'N/A'}\nMessage: ${formData.message}`
-  )}`;
 
   return (
     <div className="poorna-card p-4 p-md-5 bg-white shadow-sm border" id="quote">
@@ -138,29 +145,12 @@ export default function ContactForm() {
             Enquiry Prepared Successfully
           </h3>
           <p className="text-muted mb-4 mx-auto" style={{ maxWidth: '520px' }}>
-            Thank you, <strong>{formData.fullName}</strong>. To ensure the fastest response for your <strong>{formData.serviceRequired}</strong> project, you can connect directly with our engineering team right now:
+            Thank you, <strong>{formData.fullName}</strong>. Your <strong>{formData.serviceRequired}</strong> project enquiry has been sent to{' '}
+            <a href={`mailto:${companyData.email}`} className="text-danger fw-semibold text-decoration-none">
+              {companyData.email}
+            </a>
+            . Our engineering team will review your requirements and get back to you.
           </p>
-
-          <div className="d-flex flex-column flex-sm-row justify-content-center gap-3 mb-4">
-            <a
-              href={whatsappInquiryUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-success d-inline-flex align-items-center justify-content-center gap-2 py-2 px-4 fw-semibold"
-              style={{ backgroundColor: '#25d366', borderColor: '#25d366' }}
-            >
-              <MessageCircle size={18} />
-              <span>Forward via WhatsApp</span>
-            </a>
-
-            <a
-              href={`tel:${companyData.phones[0].raw}`}
-              className="btn btn-poorna-primary py-2 px-4"
-            >
-              <PhoneCall size={18} />
-              <span>Call Team Now</span>
-            </a>
-          </div>
 
           <div className="pt-3 border-top border-light-subtle">
             <button
@@ -218,7 +208,7 @@ export default function ContactForm() {
                 className={`form-control ${errors.phone ? 'is-invalid' : ''}`}
                 id="phone"
                 name="phone"
-                placeholder="e.g. 95141 60808"
+                placeholder="Enter your phone number"
                 value={formData.phone}
                 onChange={handleChange}
                 required
@@ -322,6 +312,25 @@ export default function ContactForm() {
               )}
             </div>
 
+            {/* Submit Error Alert */}
+            {submitError && (
+              <div className="col-12">
+                <div className="alert alert-danger d-flex align-items-start gap-2 mb-0 small" role="alert">
+                  <AlertCircle size={16} className="flex-shrink-0 mt-0.5" />
+                  <div>
+                    <span>{submitError} You can also email us directly at </span>
+                    <a
+                      href={`mailto:${companyData.email}`}
+                      className="alert-link text-decoration-underline"
+                    >
+                      {companyData.email}
+                    </a>
+                    <span>.</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Submit Button */}
             <div className="col-12 mt-4">
               <button
@@ -330,7 +339,7 @@ export default function ContactForm() {
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
-                  <span>Processing Enquiry...</span>
+                  <span>Sending Enquiry...</span>
                 ) : (
                   <>
                     <span>Request a Quote</span>
@@ -339,9 +348,9 @@ export default function ContactForm() {
                 )}
               </button>
               <div className="d-flex justify-content-center align-items-center gap-2 mt-2 text-muted small">
-                <span>Immediate Assistance:</span>
-                <a href={`tel:${companyData.phones[0].raw}`} className="text-danger fw-bold text-decoration-none">
-                  {companyData.phones[0].display}
+                <span>Direct Email:</span>
+                <a href={`mailto:${companyData.email}`} className="text-danger fw-bold text-decoration-none">
+                  {companyData.email}
                 </a>
               </div>
             </div>

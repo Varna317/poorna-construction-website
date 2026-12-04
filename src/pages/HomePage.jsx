@@ -4,7 +4,7 @@ import {
   Building2, 
   Sun, 
   Zap, 
-  PhoneCall, 
+  Mail, 
   ArrowRight, 
   ShieldCheck, 
   CheckCircle2, 
@@ -14,6 +14,7 @@ import {
   Check
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import { InstagramIcon } from '../components/Icons';
 import SectionHeader from '../components/SectionHeader';
 import WhyChooseCard from '../components/WhyChooseCard';
 import ProjectCard from '../components/ProjectCard';
@@ -33,7 +34,7 @@ export default function HomePage() {
     <>
       <SEOHead
         title="Home"
-        description="Poorna Associates - Poorna Energy Construction provides residential and commercial building construction, civil engineering, structural works, solar solutions, and renewable energy services in Tiruchengode, Namakkal, Tamil Nadu."
+        description="Poorna Associates - Engineers & Architects. Poorna Construction Solar delivers integrated civil construction, building works, and renewable solar energy solutions in Tiruchengode, Tamil Nadu."
       />
 
       {/* 1. HERO SECTION (Deep Navy, Logo Red Accent, Staggered Entrance) */}
@@ -42,9 +43,9 @@ export default function HomePage() {
         <div className="container position-relative z-1">
           <div className="row align-items-center g-5">
             <div className="col-lg-7">
-              <div className="hero-anim-1 d-inline-flex align-items-center gap-2 px-3 py-1 rounded bg-white bg-opacity-10 border border-white border-opacity-15 mb-3">
+              <div className="hero-anim-1 d-inline-flex flex-wrap align-items-center gap-2 px-3 py-1 rounded bg-white bg-opacity-10 border border-white border-opacity-15 mb-3">
                 <span className="badge bg-danger rounded-sm px-2 py-0.5 small">Civil + Solar</span>
-                <span className="small fw-medium" style={{ color: '#FFFFFF' }}>{companyData.name} &ndash; {companyData.designation}</span>
+                <span className="text-white small fw-semibold">{companyData.name} • {companyData.designation}</span>
               </div>
 
               <h1 className="hero-title hero-anim-2">
@@ -69,16 +70,6 @@ export default function HomePage() {
                 <Link to="/services" className="btn btn-poorna-outline-light">
                   <span>Explore Services</span>
                 </Link>
-
-                <a
-                  href={`tel:${companyData.phones[0].raw}`}
-                  className="btn btn-link text-white text-decoration-none d-inline-flex align-items-center gap-2 fw-semibold px-2"
-                >
-                  <div className="p-1.5 rounded-circle bg-white bg-opacity-15">
-                    <PhoneCall size={14} className="text-white" />
-                  </div>
-                  <span>Call {companyData.phones[0].raw}</span>
-                </a>
               </div>
             </div>
 
@@ -90,7 +81,7 @@ export default function HomePage() {
                     <ShieldCheck size={18} className="text-danger" />
                     <span className="small text-white fw-bold text-uppercase tracking-wider">Engineering Blueprint</span>
                   </div>
-                  <span className="badge bg-white bg-opacity-10 text-light small">Integrated Model</span>
+                  <span className="badge bg-white bg-opacity-10 text-white small">Integrated Model</span>
                 </div>
 
                 <div className="d-flex flex-column gap-2.5 mb-3">
@@ -218,6 +209,16 @@ export default function HomePage() {
                       <span>Comprehensive structural blueprints, soil analysis, and RCC frame execution.</span>
                     </div>
                   </div>
+
+                  <div className="who-feature-box">
+                    <div className="feature-icon-wrapper">
+                      <Sun size={20} />
+                    </div>
+                    <div>
+                      <strong className="d-block text-white mb-1">Certified Solar Technicians</strong>
+                      <span>MNRE-approved technicians managing PV layouts, net-metering, and grid synchronization.</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -303,13 +304,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. WHY CHOOSE POORNA ENERGY CONSTRUCTION (Clean White Background) */}
+      {/* 5. WHY CHOOSE POORNA CONSTRUCTION SOLAR (Clean White Background) */}
       <section className="section-py bg-white">
         <div className="container">
           <div className="reveal-on-scroll">
             <SectionHeader
               badge="The Poorna Advantage"
-              title="Why Choose POORNA ENERGY CONSTRUCTION"
+              title="Why Choose Poorna Construction Solar"
               subtitle="Real engineering competence, turnkey responsibility, and certified execution across civil and renewable domains."
             />
           </div>
@@ -391,16 +392,16 @@ export default function HomePage() {
               </p>
 
               <div className="d-flex flex-column gap-3 mb-4">
-                <div className="p-3 rounded bg-white bg-opacity-05 border border-white border-opacity-10">
-                  <h3 className="h6 fw-bold text-white mb-1">1. Structural Load Optimization</h3>
-                  <p className="small text-light opacity-75 mb-0">
+                <div className="solar-ready-card p-3 rounded bg-white border border-light-subtle shadow-sm">
+                  <h3 className="h6 fw-bold solar-card-title mb-1">1. Structural Load Optimization</h3>
+                  <p className="small solar-card-desc mb-0">
                     Engineered slabs, trusses, and columns designed to handle dead weight, dynamic forces, and wind uplift without later structural damage.
                   </p>
                 </div>
 
-                <div className="p-3 rounded bg-white bg-opacity-05 border border-white border-opacity-10">
-                  <h3 className="h6 fw-bold text-white mb-1">2. Conduit & Electrical Pre-Wiring</h3>
-                  <p className="small text-light opacity-75 mb-0">
+                <div className="solar-ready-card p-3 rounded bg-white border border-light-subtle shadow-sm">
+                  <h3 className="h6 fw-bold solar-card-title mb-1">2. Conduit & Electrical Pre-Wiring</h3>
+                  <p className="small solar-card-desc mb-0">
                     Concealed heavy-gauge DC/AC conduit raceways, inverter bay provisions, and dedicated earthing pathways embedded during masonry.
                   </p>
                 </div>
@@ -443,8 +444,8 @@ export default function HomePage() {
                   </li>
                 </ul>
 
-                <div className="p-3 bg-white bg-opacity-05 rounded border border-white border-opacity-10 small" style={{ color: '#172B3F' }}>
-                  <em style={{ color: '#172B3F' }}>Future-proof your building for solar generation from day one.</em>
+                <div className="solar-highlight-card p-3 bg-white rounded border border-light-subtle small shadow-sm">
+                  <em className="solar-highlight-text">Future-proof your building for solar generation from day one.</em>
                 </div>
               </div>
             </div>
@@ -476,23 +477,30 @@ export default function HomePage() {
               <div className="d-flex flex-column gap-3 mb-4">
                 <div className="d-flex align-items-start gap-3">
                   <div className="p-2 rounded bg-primary-subtle text-primary">
-                    <PhoneCall size={18} />
+                    <Mail size={18} />
                   </div>
                   <div>
-                    <strong className="d-block text-dark">Direct Engineering Lines:</strong>
-                    <div className="d-flex flex-wrap align-items-center gap-2 mt-1">
-                      {companyData.phones.map((phone, idx) => (
-                        <React.Fragment key={phone.raw}>
-                          {idx > 0 && <span className="text-muted">&middot;</span>}
-                          <a
-                            href={`tel:${phone.raw}`}
-                            className={idx === 0 ? "text-danger fw-bold text-decoration-none" : "text-dark fw-semibold text-decoration-none"}
-                          >
-                            {phone.raw}
-                          </a>
-                        </React.Fragment>
-                      ))}
-                    </div>
+                    <strong className="d-block text-dark">Direct Email:</strong>
+                    <a href={`mailto:${companyData.email}`} className="text-dark fw-semibold text-decoration-none">
+                      {companyData.email}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="d-flex align-items-start gap-3">
+                  <div className="p-2 rounded bg-primary-subtle text-primary">
+                    <InstagramIcon size={18} className="text-danger" />
+                  </div>
+                  <div>
+                    <strong className="d-block text-dark">Official Instagram:</strong>
+                    <a
+                      href={companyData.social.instagram.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-dark fw-semibold text-decoration-none"
+                    >
+                      {companyData.social.instagram.handle}
+                    </a>
                   </div>
                 </div>
 
@@ -521,4 +529,3 @@ export default function HomePage() {
     </>
   );
 }
-

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, PhoneCall, ArrowRight } from 'lucide-react';
+import { Menu, X, Mail, ArrowRight } from 'lucide-react';
+import { InstagramIcon } from './Icons';
 import { companyData } from '../data/companyData';
 
 export default function Navbar() {
@@ -41,19 +42,10 @@ export default function Navbar() {
       <nav className="navbar navbar-expand-lg navbar-light py-0">
         <div className="container">
           {/* Logo */}
-          <Link to="/" className="navbar-brand d-flex align-items-center me-3 py-0" aria-label="Poorna Associates Home">
+          <Link to="/" className="navbar-brand d-flex align-items-center me-3" aria-label="Poorna Associates Home">
             <img
-              src="/assets/logo/poorna-logo.jpg"
+              src={companyData.logoUrl}
               alt="Poorna Associates - Engineers & Architects Logo"
-              style={{
-                height: '84px',
-                width: 'auto',
-                maxWidth: '240px',
-                objectFit: 'contain',
-                mixBlendMode: 'multiply',
-                filter: 'contrast(1.1) saturate(1.1)',
-                imageRendering: '-webkit-optimize-contrast'
-              }}
               className="navbar-brand-logo"
             />
           </Link>
@@ -88,32 +80,8 @@ export default function Navbar() {
               ))}
             </ul>
 
-            {/* Right Action: Clean Phone Display + Get A Quote Button */}
+            {/* Right Action: Get A Quote Button */}
             <div className="d-flex align-items-center gap-3 mt-3 mt-lg-0">
-              {/* Desktop Compact Phone Contact Area */}
-              <div className="d-none d-xl-flex align-items-center gap-2 text-nowrap header-phone-block">
-                <div className="header-phone-icon">
-                  <PhoneCall size={14} />
-                </div>
-                <div className="d-flex flex-column text-start">
-                  <span className="header-phone-label">CALL US</span>
-                  <div className="header-phone-numbers">
-                    {companyData.phones.map((phone, idx) => (
-                      <React.Fragment key={phone.raw}>
-                        {idx > 0 && <span className="header-phone-divider">·</span>}
-                        <a
-                          href={`tel:${phone.raw}`}
-                          className="header-phone-link"
-                          title={`Call ${phone.raw}`}
-                        >
-                          {phone.raw}
-                        </a>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
               {/* Get a Quote CTA Button */}
               <Link
                 to="/contact#quote"
@@ -127,12 +95,18 @@ export default function Navbar() {
             {/* Mobile Contact Quick Actions inside Hamburger */}
             <div className="d-lg-none mt-3 pt-3 border-top border-light-subtle d-flex flex-column gap-2">
               <div className="small text-muted fw-semibold">Direct Enquiries:</div>
-              <div className="d-flex flex-wrap gap-2">
-                {companyData.phones.map((phone) => (
-                  <a key={phone.raw} href={`tel:${phone.raw}`} className="btn btn-sm btn-outline-secondary flex-grow-1 py-2">
-                    <PhoneCall size={13} className="me-1 text-danger" /> {phone.raw}
-                  </a>
-                ))}
+              <div className="d-flex gap-2">
+                <a href={`mailto:${companyData.email}`} className="btn btn-sm btn-outline-secondary w-50 py-2 d-inline-flex align-items-center justify-content-center gap-1">
+                  <Mail size={13} className="text-danger" /> Email Us
+                </a>
+                <a
+                  href={companyData.social.instagram.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-sm btn-outline-secondary w-50 py-2 d-inline-flex align-items-center justify-content-center gap-1"
+                >
+                  <InstagramIcon size={13} className="text-danger" /> Instagram
+                </a>
               </div>
             </div>
           </div>
